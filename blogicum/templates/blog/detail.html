@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="card" style="width: 40rem;">
+    <div class="card-body">
+        <h2 class="card-title">{{ post.title }}</h2>
+        <h6 class="card-subtitle mb-2 text-muted">
+            {{ post.author.username }} в категории 
+            <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+        </h6>
+        <p class="card-text">
+            {% if post.location %}
+                Место: {{ post.location.name }}
+            {% else %}
+                Место: Планета Земля
+            {% endif %}
+        </p>
+        <p class="card-text">Дата публикации: {{ post.pub_date|date:"d E Y" }}</p>
+        <p class="card-text">{{ post.text|linebreaks }}</p>
+        <p class="text-muted">Добавлено: {{ post.created_at|date:"d E Y" }}</p>
+    </div>
+</div>
+{% endblock %}

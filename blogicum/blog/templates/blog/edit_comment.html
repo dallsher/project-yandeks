@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Редактирование комментария{% endblock %}
+
+{% block content %}
+<h1>Редактирование комментария</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="{{ form.text.id_for_label }}" class="form-label">Текст комментария</label>
+        {{ form.text.errors }}
+        <textarea name="{{ form.text.name }}" class="form-control" id="{{ form.text.id_for_label }}" rows="5" required>{{ form.text.value|default:'' }}</textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'blog:post_detail' comment.post.id %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

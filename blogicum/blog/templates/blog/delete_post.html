@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Удаление поста{% endblock %}
+
+{% block content %}
+<h1>Удаление поста</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">{{ post.title }}</h5>
+        <p class="card-text">{{ post.text|truncatewords:50 }}</p>
+        <p class="text-danger">Вы уверены, что хотите удалить этот пост?</p>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Да, удалить</button>
+    <a href="{% url 'blog:post_detail' post.id %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

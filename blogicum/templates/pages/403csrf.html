@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ошибка CSRF{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h1>403</h1>
+    <p class="lead">Ошибка проверки CSRF</p>
+    <p>Пожалуйста, обновите страницу и попробуйте снова.</p>
+    <a href="{% url 'blog:index' %}" class="btn btn-primary">Вернуться на главную</a>
+</div>
+{% endblock %}

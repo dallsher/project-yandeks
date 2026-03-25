@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Лента записей{% endblock %}
+
+{% block content %}
+<h1>Лента записей</h1>
+<!-- Перебираем в цикле все посты -->
+{% for post in post_list %}
+<div class="card" style="width: 40rem; margin-bottom: 20px;">
+    <div class="card-body">
+        <h5 class="card-title">{{ post.title }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">
+            {{ post.author.username }} в категории 
+            <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+        </h6>
+        <p class="card-text">
+            {% if post.location %}
+                Место: {{ post.location.name }}
+            {% else %}
+                Место: Планета Земля
+            {% endif %}
+        </p>
+        <p class="card-text">Дата: {{ post.pub_date|date:"d E Y" }}</p>
+        <p class="card-text">{{ post.text|truncatewords:10 }}</p>
+        <a href="{% url 'blog:post_detail' post.id %}" class="card-link">Читать полный текст</a>
+    </div>
+</div>
+{% empty %}
+<p>Пока нет опубликованных постов.</p>
+{% endfor %}
+{% endblock %}

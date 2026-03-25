@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Выход{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="mb-4">Вы вышли из системы</h1>
+    <p>Спасибо, что были с нами!</p>
+    <a href="{% url 'blog:index' %}" class="btn btn-primary">Вернуться на главную</a>
+</div>
+{% endblock %}
